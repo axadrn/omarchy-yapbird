@@ -26,6 +26,7 @@ BarWidget {
     var v = String(root.setting("vibe", "clean"))
     return Model.VIBES.indexOf(v) !== -1 ? v : "clean"
   }
+  property string selectedLang: Model.validLang(root.setting("lang", "en"))
 
   // Personal voice guide loaded live from ~/.config/yapbird/voice.md (outside plugin!).
   property string voiceGuide: ""
@@ -48,6 +49,8 @@ BarWidget {
   property string _dismissedSelection: ""
   property string _lastGrabbedSelection: ""
   property bool _clipSilent: false
+
+  readonly property var langOptions: Model.languageOptions()
 
   readonly property var vibeOptions: [
     { value: "clean", label: strings.t("vibe.clean") },
@@ -128,6 +131,16 @@ BarWidget {
     }
   }
 
+  function selectLang(code) {
+    var clean = Model.validLang(code)
+    var changed = (clean !== root.selectedLang)
+    root.selectedLang = clean
+    root.persistSetting("lang", clean)
+    if (changed && root.variants.length > 0 && root.draftText.trim() !== "" && !root.generating) {
+      root.generate()
+    }
+  }
+
   function detectBackends() {
     if (detectProc.running) return
     detectProc.command = [
@@ -149,7 +162,7 @@ BarWidget {
       return
     }
 
-    var prompt = Model.buildPrompt(text, root.selectedVibe, root.voiceGuide, root.replyContext)
+    var prompt = Model.buildPrompt(text, root.selectedVibe, root.voiceGuide, root.replyContext, root.selectedLang)
     var cmd = Model.buildCommand(root.selectedBackend, prompt)
     if (!cmd) {
       root.errorText = strings.t("error.noBackend")
@@ -318,6 +331,25 @@ BarWidget {
     directory: Qt.resolvedUrl("i18n")
   }
 
+  // Demo helper for taking clean screenshots without real API calls.
+  function showDemo() {
+    root.opened = true
+    root.detectBackends()
+    root.replyContext = ""
+    root.errorText = ""
+    root.selectedVibe = "lower"
+    root.draftText = "einfach klarer code statt cleverer bullshit, wie ein kinderspielzeug"
+    root.variants = [
+      { label: "Faithful", text: "just clear code instead of clever bullshit, like a kid's toy" },
+      { label: "Punchy", text: "just clear code. no clever bullshit.\n\nlike a kid's toy" },
+      { label: "Short", text: "clear code over clever bullshit, like a kid's toy" }
+    ]
+    var content = panel.loadedContent
+    if (content && content.inputArea) {
+      content.inputArea.text = root.draftText
+    }
+  }
+
   ShellIpc {
     target: "axadrn.yapbird"
     function open(): void { root.open() }
@@ -326,6 +358,8 @@ BarWidget {
     function hide(): void { root.close() }
     function toggle(): void { root.toggle() }
     function dictate(): void { root.dictate() }
+    function demo(): void { root.showDemo() }
+    function clear(): void { root.clearAll() }
   }
 
   // ---- Live config FileViews (100% pure QML, zero Python) -----------------
@@ -581,6 +615,7 @@ BarWidget {
       Keys.onPressed: function(event) {
         if (event.key === Qt.Key_Escape) {
           if (backendDropdown.popupOpen) backendDropdown.close()
+          else if (langDropdown.popupOpen) langDropdown.close()
           else if (vibeDropdown.popupOpen) vibeDropdown.close()
           else root.close()
           event.accepted = true
@@ -612,7 +647,7 @@ BarWidget {
         width: panelScroll.width
         spacing: Style.space(10)
 
-        // 1. Header: Bird icon + Title | Backend Dropdown + Vibe Dropdown + Voice (all uniform controlHeight!)
+        // 1. Header: Bird icon + Title | Backend Dropdown + Output Lang Dropdown + Voice (all uniform controlHeight!)
         RowLayout {
           width: parent.width
           spacing: Style.space(6)
@@ -639,8 +674,8 @@ BarWidget {
             options: root.backends
             rowHeight: root.controlHeight
             popupRowHeight: root.controlHeight
-            implicitWidth: Style.space(98)
-            Layout.preferredWidth: Style.space(98)
+            implicitWidth: Style.space(96)
+            Layout.preferredWidth: Style.space(96)
             Layout.preferredHeight: root.controlHeight
             Layout.alignment: Qt.AlignVCenter
             onChanged: function(v) { root.selectBackend(v) }
@@ -656,24 +691,24 @@ BarWidget {
           }
 
           Dropdown {
-            id: vibeDropdown
+            id: langDropdown
             showLabel: false
-            options: root.vibeOptions
+            options: root.langOptions
             rowHeight: root.controlHeight
             popupRowHeight: root.controlHeight
-            implicitWidth: Style.space(94)
-            Layout.preferredWidth: Style.space(94)
+            implicitWidth: Style.space(66)
+            Layout.preferredWidth: Style.space(66)
             Layout.preferredHeight: root.controlHeight
             Layout.alignment: Qt.AlignVCenter
-            onChanged: function(v) { root.selectVibe(v) }
+            onChanged: function(v) { root.selectLang(v) }
             onPopupOpenChanged: {
               if (!popupOpen && root.opened && inputArea) inputArea.forceActiveFocus()
             }
 
             Binding {
-              target: vibeDropdown
+              target: langDropdown
               property: "value"
-              value: root.selectedVibe
+              value: root.selectedLang
             }
           }
 
@@ -823,10 +858,32 @@ BarWidget {
           }
         }
 
-        // 3. ONE unified action row: Reply + Clear | Go — ALL bordered, exact controlHeight!
+        // 3. ONE unified action row: Vibe Dropdown + Reply + Clear | Go — ALL exact controlHeight!
         RowLayout {
           width: parent.width
           spacing: Style.space(6)
+
+          Dropdown {
+            id: vibeDropdown
+            showLabel: false
+            options: root.vibeOptions
+            rowHeight: root.controlHeight
+            popupRowHeight: root.controlHeight
+            implicitWidth: Style.space(94)
+            Layout.preferredWidth: Style.space(94)
+            Layout.preferredHeight: root.controlHeight
+            Layout.alignment: Qt.AlignVCenter
+            onChanged: function(v) { root.selectVibe(v) }
+            onPopupOpenChanged: {
+              if (!popupOpen && root.opened && inputArea) inputArea.forceActiveFocus()
+            }
+
+            Binding {
+              target: vibeDropdown
+              property: "value"
+              value: root.selectedVibe
+            }
+          }
 
           Button {
             text: strings.t("reply")

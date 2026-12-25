@@ -34,6 +34,12 @@ const replyPrompt = ctx.buildPrompt("stimmt gar nicht", "lower", "", "Python is 
 assert.match(replyPrompt, /TWEET BEING REPLIED TO/)
 assert.match(replyPrompt, /Python is always better than JS/)
 assert.match(replyPrompt, /USER RAW REACTION/)
+assert.match(replyPrompt, /natural English/)
+
+const dePrompt = ctx.buildPrompt("just ship it", "clean", "", "", "de")
+assert.match(dePrompt, /natural German/)
+assert.equal(ctx.validLang("invalid"), "en")
+assert.equal(ctx.validLang("JA"), "ja")
 
 // 4. JSON parsing (clean, fenced, noisy, plain fallback)
 const clean = ctx.parseVariants('{"variants":[{"label":"Faithful","text":"hello world"}]}')

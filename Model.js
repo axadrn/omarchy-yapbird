@@ -18,6 +18,44 @@ var BACKEND_ARGS = {
 
 var VIBES = ["clean", "lower", "rant", "short"]
 
+var LANGUAGES = [
+  { code: "en", label: "EN", name: "English" },
+  { code: "de", label: "DE", name: "German" },
+  { code: "es", label: "ES", name: "Spanish" },
+  { code: "fr", label: "FR", name: "French" },
+  { code: "pt", label: "PT", name: "Portuguese" },
+  { code: "it", label: "IT", name: "Italian" },
+  { code: "nl", label: "NL", name: "Dutch" },
+  { code: "pl", label: "PL", name: "Polish" },
+  { code: "ja", label: "JA", name: "Japanese" },
+  { code: "ko", label: "KO", name: "Korean" },
+  { code: "zh", label: "ZH", name: "Chinese" }
+]
+
+function validLang(code) {
+  var c = String(code || "").trim().toLowerCase()
+  for (var i = 0; i < LANGUAGES.length; i++) {
+    if (LANGUAGES[i].code === c) return c
+  }
+  return "en"
+}
+
+function languageName(code) {
+  var c = validLang(code)
+  for (var i = 0; i < LANGUAGES.length; i++) {
+    if (LANGUAGES[i].code === c) return LANGUAGES[i].name
+  }
+  return "English"
+}
+
+function languageOptions() {
+  var opts = []
+  for (var i = 0; i < LANGUAGES.length; i++) {
+    opts.push({ value: LANGUAGES[i].code, label: LANGUAGES[i].label })
+  }
+  return opts
+}
+
 var VOICE_TEMPLATE = [
   "# yapbird personal voice",
   "#",
@@ -80,14 +118,15 @@ function buildCommand(backend, prompt) {
   return cmd
 }
 
-function buildPrompt(rawInput, vibe, voiceGuide, replyContext) {
+function buildPrompt(rawInput, vibe, voiceGuide, replyContext, outputLang) {
   var input = String(rawInput || "").trim().slice(0, MAX_INPUT_CHARS)
   var replyTo = String(replyContext || "").trim().slice(0, 1500)
   var chosenVibe = VIBES.indexOf(vibe) !== -1 ? vibe : "clean"
+  var langName = languageName(outputLang)
 
   var vibeRule = ""
   if (chosenVibe === "clean") {
-    vibeRule = "VIBE = CLEAN: Proper capitalization, clean punctuation, sharp and natural native English. No stiffness."
+    vibeRule = "VIBE = CLEAN: Proper capitalization, clean punctuation, sharp and natural native " + langName + ". No stiffness."
   } else if (chosenVibe === "lower") {
     vibeRule = "VIBE = LOWERCASE / SHITPOST: all lowercase (no capital letters unless shouting an acronym like API/AI), minimal or loose punctuation (skip trailing periods), dry casual internet energy like typing on a phone."
   } else if (chosenVibe === "rant") {
@@ -97,14 +136,14 @@ function buildPrompt(rawInput, vibe, voiceGuide, replyContext) {
   }
 
   var intro = replyTo !== ""
-    ? "You turn a user's raw reaction (spoken or typed, in ANY language such as German, Denglisch, or broken English) into natural English X (Twitter) REPLIES to a specific post."
-    : "You turn a user's raw thought (spoken or typed, in ANY language such as German, Denglisch, or broken English) into natural English X (Twitter) posts."
+    ? "You turn a user's raw reaction (spoken or typed, in ANY language) into natural " + langName + " X (Twitter) REPLIES to a specific post."
+    : "You turn a user's raw thought (spoken or typed, in ANY language) into natural " + langName + " X (Twitter) posts."
 
   var lines = [
     intro,
     "",
     "NON-NEGOTIABLE RULES:",
-    "1. Output MUST ALWAYS be in idiomatic, natural English — regardless of the input language.",
+    "1. Output MUST ALWAYS be in idiomatic, natural " + langName + " — regardless of the input language.",
     "2. STAY 100% FAITHFUL TO THE USER'S CORE THOUGHT. Do NOT invent new opinions, facts, examples, or takeaways. Never turn a casual remark into a motivational speech or generic hot take.",
     "3. ZERO AI SLOP:",
     "   - No hashtags (#...)",
