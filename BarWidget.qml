@@ -548,7 +548,7 @@ BarWidget {
       Item {
         BirdIcon {
           anchors.centerIn: parent
-          iconSize: Math.round(button.iconSize * 1.32)
+          iconSize: Math.round(button.iconSize * 1.12)
           color: root.recording ? root.urgent : button.foreground
           chirping: root.recording
         }
@@ -618,7 +618,7 @@ BarWidget {
           spacing: Style.space(6)
 
           BirdIcon {
-            iconSize: Style.space(22)
+            iconSize: Style.space(18)
             color: root.fg
             chirping: root.recording
             Layout.alignment: Qt.AlignVCenter
