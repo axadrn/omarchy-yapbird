@@ -338,11 +338,12 @@ BarWidget {
     root.replyContext = ""
     root.errorText = ""
     root.selectedVibe = "lower"
-    root.draftText = "einfach klarer code statt cleverer bullshit, wie ein kinderspielzeug"
+    root.selectedLang = "en"
+    root.draftText = "bro why every time i say quick 5 min refactor i wake up 4 hours later with 47 changed files and nothing works anymore"
     root.variants = [
-      { label: "Faithful", text: "just clear code instead of clever bullshit, like a kid's toy" },
-      { label: "Punchy", text: "just clear code. no clever bullshit.\n\nlike a kid's toy" },
-      { label: "Short", text: "clear code over clever bullshit, like a kid's toy" }
+      { text: "why does every 'quick 5 min refactor' end 4 hours later with 47 changed files and nothing working" },
+      { text: "said 'quick 5 min refactor'\n\n4 hours later: 47 files changed, nothing works" },
+      { text: "'quick 5 min refactor' -> 4 hours, 47 changed files, nothing works" }
     ]
     var content = panel.loadedContent
     if (content && content.inputArea) {
@@ -1004,7 +1005,7 @@ BarWidget {
                   spacing: Style.space(8)
 
                   PlainText {
-                    text: (card.index + 1) + " · " + String(card.modelData.label || "").toUpperCase()
+                    text: "#" + (card.index + 1)
                     color: card.isCopied ? root.accent : root.muted
                     font.pixelSize: Style.font.caption
                     font.bold: true

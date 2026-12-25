@@ -6,7 +6,7 @@ Omarchy bar plugin for writing X (x.com) posts from rough thoughts in any langua
 
 ## Features
 
-- Type or dictate a rough idea in any language and get 3 clean variants (`Faithful`, `Punchy`, `Short`).
+- Type or dictate a rough idea in any language and get 3 clean variants.
 - Switchable output language (`EN`, `DE`, `ES`, `FR`, `PT`, `IT`, `NL`, `PL`, `JA`, `KO`, `ZH`) and style (`Clean`, `Lower`, `Rant`, `Short`).
 - Auto-detects installed AI CLIs (`agy`, `claude`, `codex`, `gemini`, `opencode`) with no extra API keys.
 - Click a card to copy and open `x.com/intent/post` directly, or click **Copy** for clipboard only.
@@ -40,11 +40,7 @@ o.bind("SUPER + ALT + X", "yapbird", { panel = "axadrn.yapbird" })
 o.bind("SUPER + ALT + T", "yapbird (Dictate)", "omarchy-shell axadrn.yapbird dictate")
 ```
 
-## Requirements
-
-- One AI CLI on `PATH` (`agy`, `claude`, `codex`, `gemini`, or `opencode`)
-- `wl-clipboard` (`wl-copy` / `wl-paste`)
-- Optional: `superwhisper` for `SUPER + ALT + T` dictation
+Requires one AI CLI on `PATH` (`agy`, `claude`, `codex`, `gemini`, or `opencode`).
 
 ## Tests
 

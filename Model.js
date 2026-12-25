@@ -152,12 +152,9 @@ function buildPrompt(rawInput, vibe, voiceGuide, replyContext, outputLang) {
     '   - No clichés ("Here\'s why:", "Game-changer", "Unpopular opinion:", "Let that sink in", "Hot take:", "Let\'s talk about", "In today\'s world", "Great point!", "Love this!")',
     "4. Keep every variant under 280 characters.",
     "5. Return ONLY raw valid JSON with this exact shape (no markdown code fences, no extra text):",
-    '{"variants": [{"label": "Faithful", "text": "..."}, {"label": "Punchy", "text": "..."}, {"label": "Short", "text": "..."}]}',
+    '{"variants": [{"text": "..."}, {"text": "..."}, {"text": "..."}]}',
     "",
-    "Create 3 variants:",
-    '1. "Faithful": 1:1 translation/polish of the user\'s exact thought.',
-    '2. "Punchy": Same core thought, sharper rhythm and flow for X.',
-    '3. "Short": Tightest version of the exact same core thought.',
+    "Create 3 distinct options in the chosen vibe (1: closest to exact wording, 2: sharpest flow for X, 3: tightest wording):",
     "",
     vibeRule
   ]
