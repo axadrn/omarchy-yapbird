@@ -1,8 +1,8 @@
 # yapbird
 
-Writing on X in a second language adds just enough friction that good thoughts stay in your head. And AI tweet generators turn real thoughts into generic LinkedIn slop.
-
-**yapbird** is not an AI content generator. It is a tiny Omarchy bar tool that refines your own rough thoughts (spoken or typed, in any language) into natural, authentic X (x.com) posts in your target language. Your point and voice stay yours. It just removes the language friction and sharpens the wording.
+> Writing on X in a second language adds just enough friction that good thoughts stay in your head. And AI tweet generators turn real thoughts into generic LinkedIn slop.
+>
+> **yapbird** is not an AI content generator. It is a tiny Omarchy bar tool that refines your own rough thoughts (spoken or typed, in any language) into natural, authentic X (x.com) posts in your target language. Your point and voice stay yours. It just removes the language friction and sharpens the wording.
 
 ![yapbird preview](preview.png)
 
