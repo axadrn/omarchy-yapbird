@@ -598,9 +598,18 @@ BarWidget {
         }
       }
 
+      Flickable {
+        id: panelScroll
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: mainColumn.implicitHeight
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        interactive: contentHeight > height
+
       Column {
         id: mainColumn
-        width: parent.width
+        width: panelScroll.width
         spacing: Style.space(10)
 
         // 1. Header: Bird icon + Title | Backend Dropdown + Vibe Dropdown + Voice (all uniform controlHeight!)
@@ -735,10 +744,13 @@ BarWidget {
           }
         }
 
-        // 2. Input box (auto-focused: type OR use your dictation hotkey)
+        // 2. Input box: auto-grows cleanly up to ~9 lines, then scrolls with cursor!
         BorderSurface {
           width: parent.width
-          height: Style.space(96)
+          height: Math.max(
+            Style.space(84),
+            Math.min(Style.space(220), Math.ceil(inputArea.implicitHeight) + Style.space(6))
+          )
           radius: Style.cornerRadius
           color: Style.controlFill(inputArea.activeFocus, inputArea.hovered, root.fg, root.accent)
           borderSpec: Border.controlSpec(
@@ -755,6 +767,11 @@ BarWidget {
             contentHeight: inputArea.implicitHeight
             clip: true
             boundsBehavior: Flickable.StopAtBounds
+            interactive: contentHeight > height
+
+            ScrollBar.vertical: ScrollBar {
+              policy: inputScroll.contentHeight > inputScroll.height ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+            }
 
             TextArea {
               id: inputArea
@@ -778,6 +795,15 @@ BarWidget {
 
               onTextChanged: {
                 if (root.draftText !== text) root.draftText = text
+              }
+
+              onCursorRectangleChanged: {
+                var r = cursorRectangle
+                if (inputScroll.contentY > r.y) {
+                  inputScroll.contentY = Math.max(0, r.y)
+                } else if (inputScroll.contentY + inputScroll.height < r.y + r.height) {
+                  inputScroll.contentY = Math.max(0, r.y + r.height - inputScroll.height)
+                }
               }
 
               Keys.onPressed: function(event) {
@@ -971,6 +997,7 @@ BarWidget {
           font.pixelSize: Style.font.caption
           horizontalAlignment: Text.AlignRight
         }
+      }
       }
     }
   }
