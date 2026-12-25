@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "axadrn.yapbird",
+  "name": "yapbird",
+  "version": "1.0.0",
+  "author": "axadrn",
+  "description": "Yap raw ideas in any language, get clean English posts",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "yapbird",
+    "description": "Yap raw ideas in any language, get clean English posts",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
