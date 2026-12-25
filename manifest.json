@@ -4,12 +4,12 @@
   "name": "yapbird",
   "version": "1.0.0",
   "author": "axadrn",
-  "description": "Turn raw ideas into clean X (x.com) posts using your local AI CLI",
+  "description": "Refine your own rough thoughts into natural X (x.com) posts using your local AI CLI",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
     "displayName": "yapbird",
-    "description": "Turn raw ideas into clean X (x.com) posts using your local AI CLI",
+    "description": "Refine your own rough thoughts into natural X (x.com) posts using your local AI CLI",
     "category": "Tools",
     "allowMultiple": false,
     "defaultSection": "right"

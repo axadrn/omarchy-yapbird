@@ -1,14 +1,16 @@
 # yapbird
 
-Omarchy bar plugin for writing X (x.com) posts from rough thoughts in any language, powered by your local AI CLI.
+My English sucks when I type fast, and AI tweet generators turn every normal thought into LinkedIn slop.
+
+**yapbird** is not an AI content generator. It is a tiny Omarchy bar tool that refines your own rough thoughts (spoken or typed, in any language) into natural, authentic X (x.com) posts. Your point stays yours. It just fixes the language and sharpens the wording.
 
 ![yapbird preview](preview.png)
 
 ## Features
 
-- Type or dictate a rough idea in any language and get 3 clean variants.
+- Refine a rough thought from any language into 3 natural, human options without changing your point.
 - Switchable output language (`EN`, `DE`, `ES`, `FR`, `PT`, `IT`, `NL`, `PL`, `JA`, `KO`, `ZH`) and style (`Clean`, `Lower`, `Rant`, `Short`).
-- Auto-detects installed AI CLIs (`agy`, `claude`, `codex`, `gemini`, `opencode`) with no extra API keys.
+- Uses whatever local AI CLI you already have (`agy`, `claude`, `codex`, `gemini`, `opencode`) with no extra API keys.
 - Click a card to copy and open `x.com/intent/post` directly, or click **Copy** for clipboard only.
 - Highlight any post in your browser and open **yapbird** to reply to it automatically.
 - Personal voice guide lives outside the plugin at `~/.config/yapbird/voice.md` (click **Voice** to edit).
