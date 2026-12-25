@@ -1,12 +1,17 @@
 # yapbird
 
-Write X (x.com) posts from your Omarchy bar.
+Omarchy bar plugin for writing X (x.com) posts from rough thoughts in any language, powered by your local AI CLI.
 
-Ramble or type a rough idea in any language. Get 3 clean posts in your target language (English by default, switchable to DE, ES, FR, PT, IT, NL, PL, JA, KO, ZH). Click a card to copy and open x.com ready to post.
+![yapbird preview](preview.png)
 
-Uses your existing AI CLI subscription (`agy`, `claude`, `codex`, `gemini`, or `opencode`). No API keys. No AI slop.
+## Features
 
-![yapbird screenshot](preview.png)
+- Type or dictate a rough idea in any language and get 3 clean variants (`Faithful`, `Punchy`, `Short`).
+- Switchable output language (`EN`, `DE`, `ES`, `FR`, `PT`, `IT`, `NL`, `PL`, `JA`, `KO`, `ZH`) and style (`Clean`, `Lower`, `Rant`, `Short`).
+- Auto-detects installed AI CLIs (`agy`, `claude`, `codex`, `gemini`, `opencode`) with no extra API keys.
+- Click a card to copy and open `x.com/intent/post` directly, or click **Copy** for clipboard only.
+- Highlight any post in your browser and open **yapbird** to reply to it automatically.
+- Personal voice guide lives outside the plugin at `~/.config/yapbird/voice.md` (click **Voice** to edit).
 
 ## Install
 
@@ -14,43 +19,36 @@ Uses your existing AI CLI subscription (`agy`, `claude`, `codex`, `gemini`, or `
 omarchy plugin add https://github.com/axadrn/omarchy-yapbird --enable
 ```
 
-## Use
+Update later:
 
-1. Click the bird icon in your bar (or press your shortcut).
-2. Type or dictate a rough thought in any language.
-3. Pick your AI CLI, output language (`EN`, `DE`, ...), and style (`Clean`, `Lower`, `Rant`, `Short`).
-4. Press `Ctrl+Enter` to get 3 variants (`Faithful`, `Punchy`, `Short`).
-5. Click a card to copy it and open `x.com/intent/post`. Use **Copy** for clipboard only.
+```bash
+omarchy plugin update axadrn.yapbird
+```
 
-### Reply to a post on x.com
+Remove:
 
-Highlight any post in your browser and open **yapbird**. It grabs the highlighted text automatically as reply context (click `x` to dismiss, or `↓` to turn it into a draft). Clicking a generated reply copies it and closes the panel so you can paste straight into X.
+```bash
+omarchy plugin remove axadrn.yapbird
+```
 
-### Your own voice
-
-Click **Voice** in the panel header to edit `~/.config/yapbird/voice.md`. Put a few tone rules or past posts there. It stays outside the plugin folder so updates never overwrite it.
-
-## Optional Hyprland shortcuts
+## Shortcuts (optional)
 
 Add to `~/.config/hypr/bindings.lua` and run `hyprctl reload`:
 
 ```lua
--- Open yapbird
 o.bind("SUPER + ALT + X", "yapbird", { panel = "axadrn.yapbird" })
-
--- 1-key voice-to-post with Superwhisper (press once to talk, press again to generate)
 o.bind("SUPER + ALT + T", "yapbird (Dictate)", "omarchy-shell axadrn.yapbird dictate")
 ```
 
 ## Requirements
 
-- One AI CLI on `PATH`: `agy`, `claude`, `codex`, `gemini`, or `opencode`
-- `wl-clipboard` (`wl-copy` and `wl-paste`)
-- Optional: `superwhisper` for 1-key dictation
+- One AI CLI on `PATH` (`agy`, `claude`, `codex`, `gemini`, or `opencode`)
+- `wl-clipboard` (`wl-copy` / `wl-paste`)
+- Optional: `superwhisper` for `SUPER + ALT + T` dictation
 
-## Update / Remove
+## Tests
 
 ```bash
-omarchy plugin update axadrn.yapbird
-omarchy plugin remove axadrn.yapbird
+node test_model.mjs
+omarchy plugin validate ~/.config/omarchy/plugins/axadrn.yapbird
 ```
