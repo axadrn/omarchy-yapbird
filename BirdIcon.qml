@@ -44,18 +44,12 @@ Item {
       ctx.ellipse(3.6 * s, 8.2 * s, 14.8 * s, 13.6 * s)
       ctx.fill()
 
-      // Soft round cute head sitting snugly on the body
+      // Soft round cute head sitting snugly on the body (pure smooth silhouette, no tuft)
       ctx.beginPath()
-      ctx.arc(11.6 * s, 9.4 * s, 5.9 * s, 0, Math.PI * 2, false)
+      ctx.arc(11.6 * s, 9.4 * s, 6.0 * s, 0, Math.PI * 2, false)
       ctx.fill()
 
-      // 2. Cute soft tiny tuft on top (2 round little curls, not sharp)
-      ctx.beginPath()
-      ctx.arc(9.8 * s, 4.0 * s, 2.0 * s, 0, Math.PI * 2, false)
-      ctx.arc(12.2 * s, 4.4 * s, 1.55 * s, 0, Math.PI * 2, false)
-      ctx.fill()
-
-      // 3. Tiny stubby cute tail flick on the left
+      // 2. Tiny stubby cute tail flick on the left
       ctx.beginPath()
       ctx.moveTo(4.6 * s, 14.4 * s)
       ctx.lineTo(1.6 * s, 12.6 * s)
