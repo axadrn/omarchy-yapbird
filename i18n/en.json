@@ -1,8 +1,8 @@
 {
   "title": "yapbird",
-  "tooltip": "yapbird — yap raw ideas into clean English posts",
+  "tooltip": "yapbird — refine raw ideas into clean X posts",
   "tooltip.recording": "yapbird — listening...",
-  "tooltip.thinking": "yapbird — cooking with %1",
+  "tooltip.thinking": "yapbird — writing with %1...",
   "placeholder": "Yap or type your raw idea (any language)...",
   "placeholder.reply": "Yap or type your reply (any language)...",
   "reply": "Reply",
@@ -24,10 +24,11 @@
   "transcribing": "Listening...",
   "hint": "Ctrl+Enter: Go · Click card: Copy & open X",
   "hint.reply": "Ctrl+Enter: Go · Click card: Copy reply & close",
-  "error.clipboardEmpty": "Clipboard is empty — copy a tweet first.",
-  "error.noBackend": "No AI CLI found (install agy, claude, codex, or gemini).",
+  "error.clipboardEmpty": "Clipboard is empty — copy or highlight a tweet first.",
+  "error.noBackend": "No AI CLI found (install agy, claude, codex, gemini, or opencode).",
   "error.empty": "Type or dictate an idea first.",
   "error.timeout": "Timed out waiting for %1.",
+  "error.tooLarge": "Response exceeded size limit.",
   "error.badJson": "Could not read response.",
   "error.emptyResponse": "Empty response from %1."
 }

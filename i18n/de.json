@@ -1,8 +1,8 @@
 {
   "title": "yapbird",
-  "tooltip": "yapbird — rohe Ideen in saubere englische Posts zwitschern",
+  "tooltip": "yapbird — rohe Ideen in saubere X-Posts zwitschern",
   "tooltip.recording": "yapbird — hört zu...",
-  "tooltip.thinking": "yapbird — kocht mit %1",
+  "tooltip.thinking": "yapbird — schreibt mit %1...",
   "placeholder": "Laber oder tipp deine Idee rein (DE / EN / egal)...",
   "placeholder.reply": "Laber oder tipp deine Antwort rein (DE / EN / egal)...",
   "reply": "Reply",
@@ -24,10 +24,11 @@
   "transcribing": "Transkribiert...",
   "hint": "Ctrl+Enter: Go · Klick: Kopieren & X öffnen",
   "hint.reply": "Ctrl+Enter: Go · Klick: Antwort kopieren & zu",
-  "error.clipboardEmpty": "Zwischenablage ist leer — erst einen Tweet kopieren.",
-  "error.noBackend": "Kein AI-CLI gefunden (agy, claude, codex oder gemini installieren).",
+  "error.clipboardEmpty": "Zwischenablage ist leer — erst einen Tweet kopieren oder markieren.",
+  "error.noBackend": "Kein AI-CLI gefunden (agy, claude, codex, gemini oder opencode installieren).",
   "error.empty": "Erst kurz was tippen oder diktieren.",
   "error.timeout": "Zeitüberschreitung bei %1.",
+  "error.tooLarge": "Antwort hat das Größenlimit überschritten.",
   "error.badJson": "Antwort konnte nicht gelesen werden.",
   "error.emptyResponse": "Leere Antwort von %1."
 }

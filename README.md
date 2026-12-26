@@ -10,12 +10,14 @@
 
 - Refine a rough thought from any language into 3 natural, human options without changing your point.
 - Switchable output language (`EN`, `DE`, `ES`, `FR`, `PT`, `IT`, `NL`, `PL`, `JA`, `KO`, `ZH`) and style (`Clean`, `Lower`, `Rant`, `Short`).
-- Uses whatever local AI CLI you already have (`agy`, `claude`, `codex`, `gemini`, `opencode`) with no extra API keys.
+- Uses whatever local AI CLI you already have (`agy`, `claude`, `codex`, `gemini`, `opencode`) with no extra API keys — prompts are sent over `stdin` (never in process arguments) from an isolated `/var/empty` directory with each CLI's strictest text-only / read-only boundary enabled.
 - Click a card to copy and open `x.com/intent/post` directly, or click **Copy** for clipboard only.
 - Highlight any post in your browser and open **yapbird** to reply to it automatically.
 - Personal voice guide lives outside the plugin at `~/.config/yapbird/voice.md` (click **Voice** to edit).
 
 ## Install
+
+Requires one local AI CLI on `PATH` (`agy`, `claude`, `codex`, `gemini`, or `opencode`) and `wl-clipboard`. Optional: `superwhisper` for 1-key dictation.
 
 ```bash
 omarchy plugin add https://github.com/axadrn/omarchy-yapbird --enable
@@ -41,8 +43,6 @@ Add to `~/.config/hypr/bindings.lua` and run `hyprctl reload`:
 o.bind("SUPER + ALT + X", "yapbird", { panel = "axadrn.yapbird" })
 o.bind("SUPER + ALT + T", "yapbird (Dictate)", "omarchy-shell axadrn.yapbird dictate")
 ```
-
-Requires one AI CLI on `PATH` (`agy`, `claude`, `codex`, `gemini`, or `opencode`).
 
 ## Tests
 
